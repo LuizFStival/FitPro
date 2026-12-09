@@ -18,7 +18,7 @@ export default function WorkoutHistory({ routine, workouts, now, names = {}, tem
       const cardioDistance = exercises.reduce((n, e) => n + (e.metrics?.distance || 0), 0)
       const cardioDuration = exercises.reduce((n, e) => n + (e.metrics?.duration || 0), 0)
       const totals = [`${sets} séries`, reps && `${reps} reps`, cardioDistance && formatDistance(cardioDistance), cardioDuration && formatSeconds(cardioDuration)].filter(Boolean).join(' · ')
-      return <details className="past-workout" key={w.id}><summary><div><strong>Sessão #{workouts.length - index}</strong><span>{new Date(w.start_time).toLocaleDateString('pt-BR')}</span></div><div><b>{totals}</b><span>{formatDuration(durationMinutes(w, now))} · ver exercícios</span></div></summary>
+      return <details className="past-workout" key={w.id}><summary><div><strong>Sessão #{workouts.length - index}</strong><span>{new Date(w.start_time).toLocaleDateString('pt-BR')}</span></div><div><b>{totals}</b><span><span className="clock" aria-hidden="true">⏱</span> {formatDuration(durationMinutes(w, now))} · ver exercícios</span></div></summary>
         {exercises.map((e, i) => {
           const id = e.exercise_template_id
           const title = currentNames.get(id) || exerciseDisplayName(e.title, templatesById.get(id), names[id])

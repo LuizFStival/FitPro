@@ -54,6 +54,8 @@ it('shows weekly averages and calculates push versus pull from direct sets only'
   expect(result.groups.chest).toBe(6); expect(result.groups.triceps).toBeCloseTo(2.4); expect(result.groups.back).toBe(3)
   expect(result.pushPull).toMatchObject({ push: 6, pull: 3, dominant: 'Empurrar', alert: true }); expect(result.pushPull.ratio).toBe(2)
   expect(targetBand(0)).toBe('below'); expect(targetBand(10)).toBe('target'); expect(targetBand(20)).toBe('target'); expect(targetBand(21)).toBe('above')
+  expect(targetBand(7, 'rear-shoulders')).toBe('target'); expect(targetBand(5, 'forearms')).toBe('below'); expect(targetBand(13, 'calves')).toBe('above'); expect(targetBand(7, 'chest')).toBe('below')
+  expect(targetLevels({ forearm: 7, chest: 7 })).toMatchObject({ forearm: 2, chest: 1 })
 })
 it('does not invent effort for missing/null ratings and converts real RIR zero', () => {
   expect(effortOfSet({ rpe: null })).toBeNull()
