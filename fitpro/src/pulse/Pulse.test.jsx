@@ -183,7 +183,7 @@ it('shows per-routine past sessions with sets, reps and actual elapsed duration'
   localStorage.setItem(STORAGE, JSON.stringify({ version: 1, snapshot: { ...snapshot, workouts }, preferences: {} }))
   await mount(); await click('Treinos')
   const history = container.querySelector('.workout-history')
-  expect(history.textContent).toContain('4 sessões')
+  expect(container.querySelector('.routine-history > summary').textContent).toContain('4 sessões')
   expect(history.querySelector('summary').textContent).toContain('Sessão #4')
   expect(history.querySelector('summary').textContent).toContain('2 séries · 25 reps')
   expect(history.querySelector('summary').textContent).toContain('55 min')

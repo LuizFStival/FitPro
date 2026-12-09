@@ -48,10 +48,15 @@
 .execution-missing { font-size: .72rem; color: #96a39a; margin: 8px 0; }
 .pulse .exercise-extra { margin-top: 6px; }
 .pulse .exercise-extra > summary { padding: 12px 0; font-size: .78rem; }
-.routine-history { border: 1px solid #303a33; border-radius: 14px; padding: 14px; }
-.routine-history > summary { cursor: pointer; font-size: .9rem; }
+.routine-history { border: 1px solid #303a33; border-radius: 14px; padding: 0 16px; }
+.routine-history > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-radius: 10px; }
+.routine-history > summary::-webkit-details-marker { display: none; }
+.routine-history > summary strong { display: block; font-size: .9rem; }
 .routine-history > summary span { display: block; font-size: .74rem; color: #a7b4ac; margin: 5px 0 0; }
-.routine-history .workout-history { margin-top: 14px; border: 0; padding: 0; }
+.routine-history > summary i { font-style: normal; color: #a7b4ac; transition: transform .2s; }
+.routine-history[open] > summary i { transform: rotate(180deg); }
+.routine-history .workout-history.embedded { margin: 0; padding: 0 0 6px; background: none; border: 0; border-radius: 0; }
+.routine-history .workout-history.embedded > .footnote { margin: 0 0 6px; }
 @media(min-width: 760px) { .routine-choice { flex-direction: row; justify-content: center; padding: 14px; } .routine-choice small { max-width: 150px; text-align: left; } }
 .equivalence-badge{color:#75dca0;font-size:.68rem;line-height:1.35}.exercise-equivalences>label{margin-top:12px}.equivalence-form{margin-top:16px;padding-top:16px;border-top:1px solid #343434}.equivalence-base{display:flex;flex-direction:column;gap:5px;background:#222;border-radius:11px;padding:13px;margin-bottom:14px}.equivalence-base span,.equivalence-base small{font-size:.7rem;color:#999}.equivalence-options{display:grid;gap:7px;margin:10px 0 14px}.equivalence-options>label{display:flex;align-items:flex-start;gap:10px;background:#222;border:1px solid #333;border-radius:10px;padding:11px;margin:0}.equivalence-options input{width:18px;height:18px;flex:none}.equivalence-options span{display:flex;flex-direction:column;gap:4px}.equivalence-options strong{font-size:.8rem}.equivalence-options small{font-size:.68rem;color:#999}
 .equivalence-link{width:100%;margin-top:14px;background:#202a24;border-color:#35533f;color:#72df9b;font-size:.78rem}

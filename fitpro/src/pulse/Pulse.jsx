@@ -104,8 +104,8 @@ export default function Pulse({ previewSnapshot = null }) {
           <p className="workout-hint">Na ordem da Hevy · toque no exercício que está fazendo.</p>
           {routine.exercises.map((e, i) => <Exercise key={`${e.key}-${i}`} item={e} expanded={expanded} setExpanded={setExpanded} configureEquivalent={configureEquivalent} />)}
           <details key={routine.id} className="routine-history">
-            <summary>Treinos passados <span>{routineWorkouts.length} sessões · última duração {formatDuration(durationMinutes(routineWorkouts[0], now))}</span></summary>
-            <WorkoutHistory routine={routine} workouts={routineWorkouts} now={now} names={api.preferences.names} templates={api.snapshot.templates} />
+            <summary><div><strong>Sessões anteriores deste treino</strong><span>{routineWorkouts.length} sessões{routineWorkouts.length ? ` · última em ${new Date(routineWorkouts[0].start_time).toLocaleDateString('pt-BR')}, ${formatDuration(durationMinutes(routineWorkouts[0], now))}` : ''}</span></div><i aria-hidden="true">⌄</i></summary>
+            <WorkoutHistory embedded routine={routine} workouts={routineWorkouts} now={now} names={api.preferences.names} templates={api.snapshot.templates} />
           </details>
           <p className="footnote">Registre as séries na Hevy. Depois de finalizar, volte aqui para atualizar sua evolução.</p>
         </> : <p className="empty">Nenhuma rotina ativa. Escolha as atuais em Configurações.</p>}
