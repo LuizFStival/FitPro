@@ -43,7 +43,7 @@ export function progressReasons(current, previous) {
   ].filter(Boolean)
   if (current.kind !== 'strength' || previous.kind !== 'strength') return []
   return [current.weight > previous.weight + 0.001 && 'carga',
-    current.weight === previous.weight && (current.reps > previous.reps || current.bestReps > previous.bestReps) && 'repetições',
+    current.weight === previous.weight && current.reps > previous.reps && 'repetições',
     current.volume > previous.volume + 0.001 && 'volume'].filter(Boolean)
 }
 

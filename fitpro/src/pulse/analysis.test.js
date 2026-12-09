@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { analyze, DAY, routineFor, setMetrics } from './analysis.js'
+import { analyze, DAY, progressReasons, routineFor, setMetrics } from './analysis.js'
 const now = Date.UTC(2026, 10, 2, 12)
 const exercise = (id = 'abs', weight = 40, reps = 10) => ({ exercise_template_id: id, title: 'Abdominal (Máquina)', sets: [{ type: 'normal', weight_kg: weight, reps }] })
 const cardioExercise = (id = 'spin', duration = 1200, distance = null) => ({ exercise_template_id: id, title: distance ? 'Esteira' : 'Spinning', sets: [{ type: 'normal', duration_seconds: duration, distance_meters: distance }] })
@@ -177,4 +177,11 @@ describe('per-routine plateau', () => {
     const result = run([workout('1', 1), workout('2', 29), workout('3', 31), workout('4', -1), { ...workout('5', 1), start_time: 'invalid' }])
     expect(result.recentCount).toBe(2); expect(result.frequency).toBe(14 / 30)
   })
+})
+
+it('does not count a better first set as progress when total reps drop at the same load', () => {
+  const sets = reps => reps.map(r => ({ type: 'normal', weight_kg: 35, reps: r }))
+  const previous = setMetrics(sets([10, 10, 10, 10]))
+  expect(progressReasons(setMetrics(sets([12, 10, 8, 6])), previous)).toEqual([])
+  expect(progressReasons(setMetrics(sets([12, 12, 12, 8])), previous)).toEqual(['repetições', 'volume'])
 })
