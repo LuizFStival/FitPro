@@ -82,7 +82,7 @@ export function ActivityCard({ workouts, now }) {
 
 function BalanceCard({ api, now }) {
   const [view, setView] = useState('radar')
-  const [range, setRange] = useState('week'), [offset, setOffset] = useState(0), [selected, setSelected] = useState(null), [mode, setMode] = useState('direct')
+  const [range, setRange] = useState('week'), [offset, setOffset] = useState(0), [selected, setSelected] = useState(null), [mode, setMode] = useState('equivalent')
   const end = offset && range === 'week' ? +shiftDay(weekStart(now), (offset + 1) * 7) - 1 : now
   const info = useMemo(() => deriveInsights(api.snapshot, end, range, { muscleMode: mode }), [api.snapshot, end, range, mode])
   const rows = MUSCLE_GROUPS.map(group => [group.key, info.muscles.groups[group.key], group.label])
