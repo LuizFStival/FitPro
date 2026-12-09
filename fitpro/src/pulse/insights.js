@@ -61,7 +61,11 @@ export function muscleWeights(template, exercise = {}, mode = 'direct') {
 const groupedLoad = raw => Object.fromEntries(MUSCLE_GROUPS.map(group => [group.key, group.muscles.reduce((sum, muscle) => sum + (raw[muscle] || 0), 0)]))
 const bodyLoad = groups => Object.fromEntries(Object.entries(BODY_GROUP).map(([muscle, group]) => [muscle, groups[group] || 0]))
 export const targetBand = value => value < 10 ? 'below' : value <= 20 ? 'target' : 'above'
-export const targetLevels = load => Object.fromEntries(Object.keys(BODY_GROUP).map(muscle => [muscle, targetBand(load[muscle] || 0) === 'below' ? 1 : targetBand(load[muscle]) === 'target' ? 2 : 3]))
+// 0 = sem séries (cinza), 1 = abaixo de 10, 2 = faixa 10–20, 3 = acima de 20.
+export const targetLevels = load => Object.fromEntries(Object.keys(BODY_GROUP).map(muscle => {
+  const value = load[muscle] || 0
+  return [muscle, value <= 0 ? 0 : { below: 1, target: 2, above: 3 }[targetBand(value)]]
+}))
 
 export function muscleSummary(workouts, templates, { mode = 'direct', weeks = 1 } = {}) {
   const byId = new Map((templates || []).map(t => [t.id, t]))

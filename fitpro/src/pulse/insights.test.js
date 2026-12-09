@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { dayKey, deriveInsights, effortOfSet, muscleSummary, muscleWeights, shiftDay, targetBand, weekStart } from './insights.js'
+import { dayKey, deriveInsights, effortOfSet, muscleSummary, muscleWeights, shiftDay, targetBand, targetLevels, weekStart } from './insights.js'
 import { levelsOf } from '../lib/body-map-model.js'
 const now = +new Date(2026, 10, 3, 12)
 const workout = (id, days, exercises = []) => ({ id, start_time: shiftDay(now, days).toISOString(), exercises })
@@ -43,6 +43,9 @@ it('separates requested muscle groups, keeps zeros, and detects rear-shoulder ex
   const result = muscleSummary([workout('rear-workout', -1, [{ exercise_template_id: 'rear', title: 'Reverse Fly', sets: Array(4).fill({ type: 'normal', reps: 12 }) }])], templates)
   expect(result.groups).toMatchObject({ 'rear-shoulders': 4, shoulders: 0, biceps: 0, triceps: 0, glutes: 0, hamstrings: 0, 'lower-back': 0, core: 0 })
   expect(result.bodyLoad['rear-deltoids']).toBe(4)
+  const levels = targetLevels(result.bodyLoad)
+  expect(levels['rear-deltoids']).toBe(1); expect(levels.gluteal).toBe(0); expect(levels.biceps).toBe(0)
+  expect(targetLevels({ chest: 12, biceps: 25 })).toMatchObject({ chest: 2, biceps: 3, triceps: 0 })
 })
 it('shows weekly averages and calculates push versus pull from direct sets only', () => {
   const templates = [{ id: 'press', primary_muscle_group: 'chest', secondary_muscle_groups: ['triceps'] }, { id: 'row', primary_muscle_group: 'lats', secondary_muscle_groups: ['biceps'] }]
